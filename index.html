@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIPOON CLOTHING | Minimalist Streetwear & Custom DTF Printing</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f6f6;
+      --ink: #111111;
+      --muted: #666666;
+      --line: #e5e5e5;
+      --accent: #111111;
+      --ok: #1a7f37;
+      --bad: #b42318;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, video { display: block; max-width: 100%; }
+    button, input, select { font: inherit; }
+
+    /* Top Announcement Bar */
+    .announce {
+      background: var(--ink);
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { opacity: 0.65; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn {
+      border: 1px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .icon-btn.primary {
+      background: var(--ink);
+      color: #fff;
+    }
+    .icon-btn:hover { opacity: 0.85; }
+
+    /* Hero Slider */
+    .hero {
+      position: relative;
+      background: #111;
+      color: #fff;
+      overflow: hidden;
+    }
+    #heroSlides {
+      position: relative;
+      width: 100%;
+      min-height: 440px;
+      max-height: 620px;
+      display: grid;
+      place-items: center;
+    }
+    .hero-slide {
+      width: 100%;
+      height: 100%;
+    }
+    .hero-slide img,
+    .hero-slide video {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      opacity: 0.88;
+    }
+    .hero-fallback {
+      width: 100%;
+      padding: 96px 24px;
+      text-align: center;
+      background: linear-gradient(135deg, #0d0d0d 0%, #262626 100%);
+    }
+    .hero-fallback h1 {
+      font-size: clamp(32px, 5vw, 58px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero-fallback p {
+      font-size: 15px;
+      color: #d4d4d4;
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+    .hero-controls {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+    .hero-arrow {
+      pointer-events: auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    #heroDots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+    #heroDots button {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.6);
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    #heroDots button[aria-pressed="true"] {
+      background: #fff;
+      color: #111;
+      font-weight: 700;
+    }
+
+    /* Section Container */
+    .section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Promo Cards Grid */
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .promo-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 210px;
+    }
+    .promo-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 210px;
+      object-fit: cover;
+      background: #e9e9e9;
+    }
+    .promo-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .promo-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .promo-body h3 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .promo-body p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Stack Your Savings / Voucher Bar */
+    .voucher-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .voucher-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .voucher-top h3 {
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    #promoVoucherChips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .voucher-chip {
+      border: 1px dashed var(--ink);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .voucher-chip:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+    .voucher-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    #promoCodeInput {
+      flex: 1 1 220px;
+      padding: 10px 14px;
+      border: 1px solid #cfcfcf;
+      border-radius: 6px;
+      background: #fff;
+      text-transform: uppercase;
+    }
+    #promoApplyBtn {
+      padding: 10px 20px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #promoMessage {
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 18px;
+      color: var(--ok);
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .product-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+    .product-img {
+      aspect-ratio: 4 / 5;
+      background: var(--surface);
+      overflow: hidden;
+      position: relative;
+    }
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .product-info {
+      padding: 14px;
+      display: grid;
+      gap: 6px;
+      flex: 1;
+    }
+    .product-cat {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .product-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .product-price {
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .add-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+    .add-btn:hover { opacity: 0.88; }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 100;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(400px, 100%);
+      height: 100%;
+      background: #fff;
+      z-index: 101;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      border-left: 1px solid var(--line);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .cart-item small { color: var(--muted); display: block; }
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty-row button {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .drawer-foot {
+      padding: 18px 20px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+      background: var(--surface);
+    }
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .total-line.grand {
+      font-size: 17px;
+      font-weight: 800;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #fff;
+      padding: 40px 20px;
+      margin-top: 32px;
+    }
+    .foot-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 13px;
+      color: #d4d4d4;
+    }
+    .foot-inner h4 {
+      color: #fff;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .promo-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .promo-card { grid-template-columns: 1fr; }
+      .promo-card img { min-height: 180px; max-height: 220px; }
+      .product-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .hero-slide img, .hero-slide video { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announce">
+    Islandwide Cash on Delivery Available &bull; Wholesale &amp; Retail &bull; Custom A3 / A4 / A5 DTF Printing
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#top" class="brand">NIPOON CLOTHING</a>
+      <nav class="nav-links">
+        <a href="#promos">Promos</a>
+        <a href="#catalog">Shop</a>
+        <a href="#dtf">DTF Printing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="admin.html" class="icon-btn">Admin</a>
+        <button type="button" id="openCartBtn" class="icon-btn primary">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Slider (Synced from Admin / Supabase) -->
+    <section class="hero">
+      <div id="heroSlides">
+        <div class="hero-fallback">
+          <h1>Minimalist Essentials</h1>
+          <p>Premium 190+ GSM, 220+ GSM &amp; 300 GSM Regular and Oversized Tees, Crochet Shirts &amp; Custom DTF Prints.</p>
+          <a href="#catalog" class="icon-btn primary" style="padding:11px 24px; background:#fff; color:#111; border-color:#fff;">Shop Collection</a>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <button type="button" id="heroPrev" class="hero-arrow" aria-label="Previous slide">&lsaquo;</button>
+        <button type="button" id="heroNext" class="hero-arrow" aria-label="Next slide">&rsaquo;</button>
+      </div>
+      <div id="heroDots"></div>
+    </section>
+
+    <!-- Promo Cards (Synced from Admin / Supabase) -->
+    <section id="promos" class="section">
+      <div class="promo-grid">
+        <article class="promo-card">
+          <img data-promo-img="vip_welcome" src="assets/images/vip-welcome.jpg" alt="VIP Welcome Card" onerror="this.style.visibility='hidden'">
+          <div class="promo-body">
+            <span class="promo-tag">VIP Offer</span>
+            <h3 data-promo-title="vip_welcome">VIP Welcome</h3>
+            <p data-promo-sub="vip_welcome">Extra savings on your first Nipoon Clothing order.</p>
+          </div>
+        </article>
+
+        <article class="promo-card">
+          <img data-promo-img="lightning_drops" src="assets/images/lightning-drops.jpg" alt="Lightning Drops Card" onerror="this.style.visibility='hidden'">
+          <div class="promo-body">
+            <span class="promo-tag">Limited Stock</span>
+            <h3 data-promo-title="lightning_drops">Lightning Drops</h3>
+            <p data-promo-sub="lightning_drops">Limited 220+ GSM &amp; 300 GSM oversized drops.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Stack Your Savings / Voucher Codes -->
+    <section class="section" style="padding-top:0;">
+      <div class="voucher-box">
+        <div class="voucher-top">
+          <h3>Stack Your Savings</h3>
+          <div id="promoVoucherChips"></div>
+        </div>
+        <div class="voucher-form">
+          <input type="text" id="promoCodeInput" placeholder="Enter voucher code (e.g. NIPOON10)">
+          <button type="button" id="promoApplyBtn">Apply</button>
+        </div>
+        <p id="promoMessage" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <section id="catalog" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Featured Drops</h2>
+          <p>Tap any item to add it to your cart and order directly via WhatsApp.</p>
+        </div>
+        <div class="filters" id="categoryFilters">
+          <button type="button" class="filter-btn active" data-cat="All">All</button>
+          <button type="button" class="filter-btn" data-cat="Oversized">Oversized</button>
+          <button type="button" class="filter-btn" data-cat="Regular">Regular</button>
+          <button type="button" class="filter-btn" data-cat="DTF">Custom DTF</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Custom DTF Printing Banner -->
+    <section id="dtf" class="section">
+      <div class="voucher-box" style="background:#111; color:#fff; border-color:#111;">
+        <h3 style="font-size:20px;">Custom A3 / A4 / A5 DTF Printing</h3>
+        <p style="color:#d4d4d4; font-size:14px;">Wholesale &amp; retail Direct-to-Film prints for brands, events, and custom oversized tees. Fast turnaround with islandwide Cash on Delivery.</p>
+        <div>
+          <a href="https://wa.me/94768015731?text=Hi%20Nipoon%20Clothing%2C%20I%20want%20to%20order%20custom%20DTF%20printing." target="_blank" rel="noopener" class="icon-btn" style="display:inline-block;">Order via WhatsApp &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h3>Your Cart</h3>
+      <button type="button" id="closeCartBtn" class="icon-btn">Close</button>
+    </div>
+    <div class="drawer-body" id="cartItems">
+      <p style="color:var(--muted); font-size:14px;">Your cart is empty.</p>
+    </div>
+    <div class="drawer-foot">
+      <div class="total-line"><span>Subtotal</span><strong id="cartSubtotal">LKR 0</strong></div>
+      <div class="total-line"><span>Voucher Discount</span><strong id="cartDiscount">LKR 0</strong></div>
+      <div class="total-line grand"><span>Total</span><span id="cartTotal">LKR 0</span></div>
+      <button type="button" id="checkoutWaBtn" class="add-btn" style="margin-top:8px;">Order on WhatsApp</button>
+    </div>
+  </aside>
+
+  <footer id="contact">
+    <div class="foot-inner">
+      <div>
+        <h4>NIPOON CLOTHING</h4>
+        <p>Minimalist Black &amp; White Studio Apparel</p>
+        <p>Thambuththegama, Sri Lanka</p>
+      </div>
+      <div>
+        <h4>Contact &amp; Orders</h4>
+        <p>WhatsApp / Call: <a href="tel:0768015731" style="color:#fff;">076 801 5731</a></p>
+        <p>Islandwide Cash on Delivery</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Storefront Catalog & Cart Logic -->
+  <script>
+    (() => {
+      const PRODUCTS = [
+        { id: "np-1", name: "300 GSM Heavy Oversized Tee", cat: "Oversized", price: 3200, badge: "300 GSM", img: "assets/images/prod-oversized-300.jpg" },
+        { id: "np-2", name: "220+ GSM Boxy Drop-Shoulder Tee", cat: "Oversized", price: 2450, badge: "Best Seller", img: "assets/images/prod-oversized-220.jpg" },
+        { id: "np-3", name: "190+ GSM Classic Regular Tee", cat: "Regular", price: 1650, badge: "190+ GSM", img: "assets/images/prod-regular-190.jpg" },
+        { id: "np-4", name: "Minimalist Crochet Knit Shirt", cat: "Regular", price: 3800, badge: "Limited", img: "assets/images/prod-crochet.jpg" },
+        { id: "np-5", name: "Essential Sleeveless Studio Vest", cat: "Regular", price: 1450, badge: "New", img: "assets/images/prod-vest.jpg" },
+        { id: "np-6", name: "Custom A3 DTF Print Tee", cat: "DTF", price: 2900, badge: "A3 DTF", img: "assets/images/prod-dtf-a3.jpg" },
+        { id: "np-7", name: "Custom A4 DTF Print Tee", cat: "DTF", price: 2500, badge: "A4 DTF", img: "assets/images/prod-dtf-a4.jpg" },
+        { id: "np-8", name: "Custom A5 Chest Print Tee", cat: "DTF", price: 2100, badge: "A5 DTF", img: "assets/images/prod-dtf-a5.jpg" }
+      ];
+
+      let activeCategory = "All";
+      let cart = [];
+      let appliedVoucher = null;
+
+      const grid = document.getElementById("productGrid");
+      const cartCount = document.getElementById("cartCount");
+      const cartItems = document.getElementById("cartItems");
+      const cartSubtotal = document.getElementById("cartSubtotal");
+      const cartDiscount = document.getElementById("cartDiscount");
+      const cartTotal = document.getElementById("cartTotal");
+      const drawer = document.getElementById("cartDrawer");
+      const backdrop = document.getElementById("cartBackdrop");
+
+      const formatLkr = (n) => "LKR " + Math.round(n).toLocaleString("en-LK");
+
+      function renderProducts() {
+        const list = activeCategory === "All"
+          ? PRODUCTS
+          : PRODUCTS.filter((p) => p.cat === activeCategory);
+
+        grid.innerHTML = list.map((p) => `
+          <article class="product-card">
+            <div class="product-img">
+              <span class="badge">${p.badge}</span>
+              <img src="${p.img}" alt="${p.name}" onerror="this.style.opacity='0'">
+            </div>
+            <div class="product-info">
+              <span class="product-cat">${p.cat}</span>
+              <div class="product-title">${p.name}</div>
+              <div class="product-price">${formatLkr(p.price)}</div>
+              <button type="button" class="add-btn" data-add="${p.id}">Add to Cart</button>
+            </div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll("[data-add]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const prod = PRODUCTS.find((x) => x.id === btn.dataset.add);
+            if (!prod) return;
+            const existing = cart.find((x) => x.id === prod.id);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...prod, qty: 1 });
+            renderCart();
+            openCart();
+          });
+        });
+      }
+
+      function calcTotals() {
+        const sub = cart.reduce((s, item) => s + item.price * item.qty, 0);
+        let disc = 0;
+        if (appliedVoucher && sub > 0) {
+          disc = appliedVoucher.type === "percent"
+            ? (sub * appliedVoucher.discount) / 100
+            : appliedVoucher.discount;
+          disc = Math.min(disc, sub);
+        }
+        return { sub, disc, total: Math.max(0, sub - disc) };
+      }
+
+      function renderCart() {
+        const totalQty = cart.reduce((s, item) => s + item.qty, 0);
+        cartCount.textContent = totalQty;
+
+        if (!cart.length) {
+          cartItems.innerHTML = `<p style="color:var(--muted); font-size:14px;">Your cart is empty.</p>`;
+        } else {
+          cartItems.innerHTML = cart.map((item) => `
+            <div class="cart-item">
+              <div>
+                <strong>${item.name}</strong>
+                <small>${formatLkr(item.price)} &times; ${item.qty}</small>
+              </div>
+              <div class="qty-row">
+                <button type="button" data-dec="${item.id}">-</button>
+                <span>${item.qty}</span>
+                <button type="button" data-inc="${item.id}">+</button>
+              </div>
+            </div>
+          `).join("");
+
+          cartItems.querySelectorAll("[data-inc]").forEach((b) => {
+            b.addEventListener("click", () => {
+              const item = cart.find((x) => x.id === b.dataset.inc);
+              if (item) { item.qty += 1; renderCart(); }
+            });
+          });
+          cartItems.querySelectorAll("[data-dec]").forEach((b) => {
+            b.addEventListener("click", () => {
+              const idx = cart.findIndex((x) => x.id === b.dataset.dec);
+              if (idx > -1) {
+                cart[idx].qty -= 1;
+                if (cart[idx].qty <= 0) cart.splice(idx, 1);
+                renderCart();
+              }
+            });
+          });
+        }
+
+        const { sub, disc, total } = calcTotals();
+        cartSubtotal.textContent = formatLkr(sub);
+        cartDiscount.textContent = disc > 0 ? "-" + formatLkr(disc) : "LKR 0";
+        cartTotal.textContent = formatLkr(total);
+      }
+
+      function openCart() {
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
+      }
+      function closeCart() {
+        drawer.classList.remove("open");
+        backdrop.classList.remove("open");
+      }
+
+      document.getElementById("openCartBtn").addEventListener("click", openCart);
+      document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+      backdrop.addEventListener("click", closeCart);
+
+      document.querySelectorAll("#categoryFilters .filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#categoryFilters .filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategory = btn.dataset.cat;
+          renderProducts();
+        });
+      });
+
+      window.addEventListener("nipoon:voucher", (e) => {
+        appliedVoucher = e.detail || null;
+        renderCart();
+      });
+
+      document.getElementById("checkoutWaBtn").addEventListener("click", () => {
+        if (!cart.length) return;
+        const { sub, disc, total } = calcTotals();
+        const lines = cart.map((i) => `- ${i.name} x${i.qty} (${formatLkr(i.price * i.qty)})`);
+        const msg = [
+          "Hi Nipoon Clothing, I would like to place an order:",
+          ...lines,
+          `Subtotal: ${formatLkr(sub)}`,
+          appliedVoucher ? `Voucher (${appliedVoucher.code}): -${formatLkr(disc)}` : "",
+          `Total: ${formatLkr(total)}`
+        ].filter(Boolean).join("\n");
+        window.open(`https://wa.me/94768015731?text=${encodeURIComponent(msg)}`, "_blank");
+      });
+
+      renderProducts();
+      renderCart();
+    })();
+  </script>
+
+  <!-- Supabase & Admin Promo Sync -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="cloud-config.js"></script>
+  <script src="js/storefront-promo.js"></script>
+</body>
+</html>
