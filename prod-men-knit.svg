@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f5f4"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </linearGradient>
+    <linearGradient id="knit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbf9f5"/>
+      <stop offset="100%" stop-color="#e2ddd3"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <ellipse cx="300" cy="740" rx="135" ry="16" fill="#000" fill-opacity="0.08"/>
+  <ellipse cx="300" cy="118" rx="34" ry="42" fill="#cfa084"/>
+  <path d="M264 104 C268 66, 336 66, 336 106 C324 88, 276 88, 264 104 Z" fill="#18181b"/>
+  <rect x="283" y="156" width="34" height="36" fill="#cfa084"/>
+  <!-- Textured Ivory Knit Zip Polo -->
+  <path d="M206 208 L270 188 L330 188 L394 208 L404 316 L364 322 L360 434 L240 434 L236 322 L196 316 Z" fill="url(#knit)" stroke="#d1cbc0" stroke-width="2"/>
+  <path d="M270 188 L300 226 L330 188" fill="none" stroke="#bfb8ab" stroke-width="4"/>
+  <line x1="300" y1="226" x2="300" y2="276" stroke="#71717a" stroke-width="3"/>
+  <!-- Charcoal Pleated Trousers -->
+  <path d="M240 432 L360 432 L374 718 L312 718 L300 536 L288 718 L226 718 Z" fill="#27272a"/>
+  <line x1="274" y1="444" x2="262" y2="690" stroke="#3f3f46" stroke-width="2"/>
+  <line x1="326" y1="444" x2="338" y2="690" stroke="#3f3f46" stroke-width="2"/>
+  <!-- Loafers -->
+  <path d="M220 718 L288 718 L292 738 L214 738 Z" fill="#111114"/>
+  <path d="M312 718 L380 718 L386 738 L308 738 Z" fill="#111114"/>
+</svg>
