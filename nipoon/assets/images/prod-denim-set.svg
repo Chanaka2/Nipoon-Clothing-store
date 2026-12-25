@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f6f9"/>
+      <stop offset="100%" stop-color="#e3e8ef"/>
+    </linearGradient>
+    <linearGradient id="denim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#87a7c9"/>
+      <stop offset="100%" stop-color="#5d7ea6"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <ellipse cx="300" cy="738" rx="135" ry="16" fill="#000" fill-opacity="0.08"/>
+  <path d="M254 122 C254 68, 346 68, 346 122 L352 195 L248 195 Z" fill="#2b211c"/>
+  <ellipse cx="300" cy="124" rx="33" ry="41" fill="#dba98e"/>
+  <rect x="285" y="162" width="30" height="34" fill="#dba98e"/>
+  <!-- White Ribbed Tank -->
+  <path d="M262 196 L338 196 L332 332 L268 332 Z" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+  <!-- Cropped Denim Jacket -->
+  <path d="M214 202 L272 194 L276 318 L216 318 L194 374 L172 364 Z" fill="url(#denim)" stroke="#4c6b8f" stroke-width="2"/>
+  <path d="M386 202 L328 194 L324 318 L384 318 L406 374 L428 364 Z" fill="url(#denim)" stroke="#4c6b8f" stroke-width="2"/>
+  <!-- Wide-leg Light-Wash Jeans -->
+  <path d="M252 332 L348 332 L386 720 L312 720 L300 470 L288 720 L214 720 Z" fill="url(#denim)" stroke="#4c6b8f" stroke-width="2"/>
+  <line x1="254" y1="364" x2="346" y2="364" stroke="#456182" stroke-width="2"/>
+  <circle cx="300" cy="348" r="4" fill="#c99a45"/>
+</svg>

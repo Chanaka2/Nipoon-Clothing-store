@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f2f2"/>
+      <stop offset="100%" stop-color="#eadfde"/>
+    </linearGradient>
+    <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5d9d2"/>
+      <stop offset="45%" stop-color="#dfa99e"/>
+      <stop offset="100%" stop-color="#b7786e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <ellipse cx="300" cy="735" rx="130" ry="16" fill="#000" fill-opacity="0.08"/>
+  <path d="M256 125 C256 72, 344 72, 344 125 L350 185 L250 185 Z" fill="#1f1818"/>
+  <ellipse cx="300" cy="125" rx="33" ry="41" fill="#d9a287"/>
+  <rect x="285" y="162" width="30" height="44" fill="#d9a287"/>
+  <!-- Shoulders & Arms -->
+  <path d="M242 204 L358 204 L375 340 L350 344 L338 242 L262 242 L250 344 L225 340 Z" fill="#d9a287"/>
+  <!-- Spaghetti straps -->
+  <line x1="266" y1="204" x2="264" y2="238" stroke="#c98e83" stroke-width="4"/>
+  <line x1="334" y1="204" x2="336" y2="238" stroke="#c98e83" stroke-width="4"/>
+  <!-- Satin Cowl Midi Dress -->
+  <path d="M256 236 Q300 264 344 236 L354 340 C376 460 398 595 390 668 Q300 688 210 668 C202 595 224 460 246 340 Z" fill="url(#satin)"/>
+  <path d="M262 248 Q300 280 338 248" fill="none" stroke="#fff3ef" stroke-width="3" opacity="0.65"/>
+  <path d="M286 350 Q310 470 330 650" fill="none" stroke="#fff3ef" stroke-width="5" opacity="0.35"/>
+  <!-- Legs & Heels -->
+  <rect x="264" y="668" width="22" height="58" fill="#d9a287"/>
+  <rect x="314" y="668" width="22" height="58" fill="#d9a287"/>
+  <path d="M258 724 L292 724 L288 738 L254 738 Z" fill="#18181b"/>
+  <path d="M308 724 L342 724 L346 738 L312 738 Z" fill="#18181b"/>
+</svg>
